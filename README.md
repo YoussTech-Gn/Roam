@@ -11,7 +11,7 @@ npm install
 npm start
 ```
 
-The project integrates Clerk and Supabase; configure your own service credentials before using features that depend on them. Expo public environment variables are included in client builds, so never place secret keys in them.
+Create a local `.env` file with your own Clerk and Supabase project settings:\n\n```dotenv\nEXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key\nEXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co\nEXPO_PUBLIC_SUPABASE_KEY=your_supabase_publishable_key\n```\n\nConfigure Supabase to accept the Clerk-issued access token and set row-level security policies for every exposed table. The app passes a Clerk token to Supabase for authenticated requests. Expo public environment variables are included in client builds: use a publishable key, never a service-role or secret key.
 
 ## Project structure
 
